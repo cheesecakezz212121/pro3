@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كروت التعريف </title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root { --primary: #10b981; --accent: #3b82f6; --dark: #0f172a; --card: #1e293b; }
+        body { font-family: 'Cairo', sans-serif; background: var(--dark); color: white; margin: 0; padding: 15px; display: flex; flex-direction: column; height: 100vh; }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .close-btn { color: white; text-decoration: none; font-size: 24px; }
+
+        .keyboard-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* كروت عريضة جداً لسهولة الرؤية */
+            gap: 15px;
+        }
+
+        .key-btn {
+            background: var(--card);
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 25px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .key-btn:active { transform: scale(0.97); background: var(--accent); }
+
+        /* أيقونات عملاقة وملونة */
+        .material-icons { font-size: 70px; }
+        .name .material-icons { color: #60a5fa; }     /* أزرق للاسم */
+        .phone .material-icons { color: #4ade80; }    /* أخضر للتليفون */
+        .health .material-icons { color: #f87171; }   /* أحمر للحالة الصحية */
+        .home .material-icons { color: #fbbf24; }     /* أصفر للعنوان */
+
+        .text-group { text-align: right; }
+        .text-group b { font-size: 22px; display: block; color: white; }
+        .text-group span { font-size: 16px; color: rgba(255,255,255,0.7); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2 style="margin:0; font-size: 1.3rem;">كروت التعريف الشخصية</h2>
+        <a href="index.html" class="close-btn">×</a>
+    </div>
+
+    <div class="keyboard-grid">
+        
+        <div class="key-btn name" onclick="play('id_name.mp3')">
+            <span class="material-icons">account_circle</span>
+            <div class="text-group">
+                <b>اسمي الشخصي</b>
+                <span>اضغط ليسمع الناس اسمي</span>
+            </div>
+        </div>
+
+        <div class="key-btn phone" onclick="play('id_phone.mp3')">
+            <span class="material-icons">contact_phone</span>
+            <div class="text-group">
+                <b>رقم الطوارئ</b>
+                <span>الاتصال بولي أمري فوراً</span>
+            </div>
+        </div>
+
+        <div class="key-btn health" onclick="play('id_health.mp3')">
+            <span class="material-icons">medical_information</span>
+            <div class="text-group">
+                <b>حالتي الصحية</b>
+                <span>أنا أعاني من ضعف السمع</span>
+            </div>
+        </div>
+
+        <div class="key-btn home" onclick="play('id_address.mp3')">
+            <span class="material-icons">home_pin</span>
+            <div class="text-group">
+                <b>عنوان منزلي</b>
+                <span>لمساعدتي في العودة للبيت</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function play(file) {
+            const audio = new Audio('audio/' + file);
+            audio.play().catch(e => {
+                alert("سجل بياناتك بصوتك وضعها في مجلد audio باسم: " + file);
+            });
+            if(navigator.vibrate) navigator.vibrate(100);
+        }
+    </script>
+</body>
+</html>

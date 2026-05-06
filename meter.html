@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنبيه الأمان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root { --primary: #10b981; --danger: #ef4444; --dark: #0f172a; --card: #1e293b; }
+        body { font-family: 'Cairo', sans-serif; background: var(--dark); color: white; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; }
+        
+        .radar-circle {
+            width: 180px; height: 180px;
+            background: var(--card);
+            border: 6px solid var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 30px;
+            transition: 0.3s;
+            position: relative;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .radar-circle i { font-size: 80px; color: var(--primary); transition: 0.3s; }
+
+        /* حالة الخطر: اللون الأحمر والنبض */
+        .active-danger { 
+            border-color: var(--danger) !important; 
+            background: rgba(239, 68, 68, 0.1); 
+            animation: pulse 0.4s infinite; 
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+        }
+        .active-danger i { color: var(--danger) !important; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .status-text { font-size: 1.4rem; font-weight: bold; margin-bottom: 10px; }
+        .sub-text { opacity: 0.7; font-size: 1rem; margin-bottom: 30px; }
+        
+        .start-btn { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 18px 45px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-family: 'Cairo'; 
+            font-size: 1.2rem; 
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+            transition: 0.3s;
+        }
+        .start-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <div style="position: absolute; top: 20px; right: 20px;">
+        <a href="index.html" style="color: white; text-decoration: none; font-size: 30px;">×</a>
+    </div>
+
+    <div class="radar-circle" id="radar">
+        <i class="material-icons" id="icon">graphic_eq</i>
+    </div>
+
+    <div class="status-box">
+        <div class="status-text" id="status">المساعد متوقف</div>
+        <div class="sub-text" id="sub-status">اضغط للبدء وسيهتز الهاتف عند الخطر</div>
+    </div>
+
+    <button class="start-btn" id="activateBtn">تفعيل حاسة اللمس</button>
+
+    <script>
+        const btn = document.getElementById('activateBtn');
+        const radar = document.getElementById('radar');
+        const icon = document.getElementById('icon');
+        const status = document.getElementById('status');
+
+        btn.onclick = async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioContext.createMediaStreamSource(stream);
+                const analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+                btn.style.display = 'none';
+
+                function detect() {
+                    analyser.getByteFrequencyData(dataArray);
+                    let sum = 0;
+                    for(let i=0; i<dataArray.length; i++) sum += dataArray[i];
+                    let volume = sum / dataArray.length;
+
+                    // إذا وصل مستوى الصوت لدرجة "الخطر"
+                    if (volume > 55) { 
+                        radar.classList.add('active-danger');
+                        icon.innerText = "warning";
+                        status.innerText = "⚠️ انتباه! صوت عالٍ جداً";
+                        status.style.color = "#ef4444";
+                        
+                        // أمر الاهتزاز (هنا السحر!)
+                        if(navigator.vibrate) {
+                            navigator.vibrate(200); // يهتز لمدة 200 مللي ثانية
+                        }
+                    } else {
+                        radar.classList.remove('active-danger');
+                        icon.innerText = "graphic_eq";
+                        status.innerText = "المحيط آمن";
+                        status.style.color = "#10b981";
+                    }
+                    requestAnimationFrame(detect);
+                }
+                detect();
+            } catch (err) {
+                alert("برجاء السماح بالوصول للميكروفون من القفل بجانب الرابط");
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشاشة الرئيسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #60a5fa;
+            --success: #10b981;
+            --dark-bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: white;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* شريط اختيار اللغة العلوي */
+        .lang-bar {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 0;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--accent);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cairo';
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 500px;
+            padding: 25px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .welcome-header { text-align: center; margin-bottom: 35px; }
+        .welcome-header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            background: linear-gradient(to left, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .card-btn {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 22px 10px;
+            border-radius: 24px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .card-btn:active { transform: scale(0.9); }
+
+        .card-btn .icon {
+            font-size: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            width: 55px; height: 55px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 18px;
+        }
+
+        .card-btn span { font-size: 14px; font-weight: 700; text-align: center; }
+
+        .special-life { border-color: rgba(245, 158, 11, 0.3); }
+        .special-life .icon { color: #f59e0b; }
+    </style>
+</head>
+<body>
+
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="updateLang('ar', this)">العربية</button>
+        <button class="lang-btn" onclick="updateLang('en', this)">English</button>
+        <button class="lang-btn" onclick="updateLang('fr', this)">Français</button>
+    </div>
+
+    <div class="screen">
+        <div class="welcome-header">
+            <h1 id="title-welcome">مرحباً بك</h1>
+            <p id="title-sub">مساعدك الذكي للحياة اليومية</p>
+        </div>
+
+        <div class="home-grid">
+            <a href="detector.html" class="card-btn">
+                <div class="icon">🔊</div>
+                <span id="btn-id">التعريف الشخصي</span>
+            </a>
+            <a href="meter.html" class="card-btn">
+                <div class="icon">📊</div>
+                <span id="btn-meter">مساعد الأمان</span>
+            </a>
+
+            <a href="daily_life.html" class="card-btn special-life">
+                <div class="icon">🏠</div>
+                <span id="btn-life">أمور حياتية</span>
+            </a>
+
+            <a href="emotions.html" class="card-btn">
+                <div class="icon">😊</div>
+                <span id="btn-emotions">المشاعر</span>
+            </a>
+
+        </div>
+                                        <div class="home-grid">
+            <a href="Multi.html" class="card-btn">
+                <div class="icon">🔊</div>
+                <span id="btn-id"> تحدث بالاشارة</span>
+            </a>
+    </div>
+
+    <script>
+        // قاموس الترجمة
+        const dictionary = {
+            ar: {
+                welcome: "مرحباً بك",
+                sub: "مساعدك الذكي للحياة اليومية",
+                id: "التعريف الشخصي",
+                meter: "مساعد الأمان",
+                sign: "لغة الإشارة",
+                life: "أمور حياتية",
+                emotions: "المشاعر",
+                dir: "rtl"
+            },
+            en: {
+                welcome: "Welcome",
+                sub: "Your Smart Life Assistant",
+                id: "Personal ID",
+                meter: "Safety Assistant",
+                sign: "Sign Language",
+                life: "Daily Life",
+                emotions: "Feelings",
+                dir: "ltr"
+            },
+            fr: {
+                welcome: "Bienvenue",
+                sub: "Votre Assistant Intelligent",
+                id: "Identité",
+                meter: "Assistant Sécurité",
+                sign: "Langue des Signes",
+                life: "Vie Quotidienne",
+                emotions: "Émotions",
+                dir: "ltr"
+            }
+        };
+
+        function updateLang(lang, btn) {
+            //  النصوص في الصفحة
+            document.getElementById('title-welcome').innerText = dictionary[lang].welcome;
+            document.getElementById('title-sub').innerText = dictionary[lang].sub;
+            document.getElementById('btn-id').innerText = dictionary[lang].id;
+            document.getElementById('btn-meter').innerText = dictionary[lang].meter;
+            document.getElementById('btn-sign').innerText = dictionary[lang].sign;
+            document.getElementById('btn-life').innerText = dictionary[lang].life;
+            document.getElementById('btn-emotions').innerText = dictionary[lang].emotions;
+
+            // تغيير اتجاه الصفحة
+            document.body.dir = dictionary[lang].dir;
+
+            // تحديث حالة الأزرار
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // حفظ اللغة في المتصفح عشان يفتكرها
+            localStorage.setItem('userLang', lang);
+        }
+
+        // كود لتحميل اللغة المحفوظة تلقائياً عند فتح الصفحة
+        window.onload = () => {
+            const savedLang = localStorage.getItem('userLang') || 'ar';
+            //     للغة المحفوظة وفعلها
+            const btns = document.querySelectorAll('.lang-btn');
+            btns.forEach(b => {
+                if(b.innerText.toLowerCase().includes(savedLang) || (savedLang === 'ar' && b.innerText === 'العربية')) {
+                    updateLang(savedLang, b);
+                }
+            });
+        };
+    </script>
+</body>
+</html>
